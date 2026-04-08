@@ -1,0 +1,35 @@
+/* Light mode (default) */
+.theme-light .slide-content { background: #ffffff; color: #1a1a1a; }
+.theme-light .slide-content h1, .theme-light .slide-content h2 { color: #111; }
+.theme-light .slide-content p, .theme-light .slide-content li { color: #444; }
+.theme-light .slide-content pre { background: #1e1e1e; color: #d4d4d4; }
+.theme-light .slide-content blockquote { background: #f8f8f8; color: #555; }
+.theme-light .slide-content th { background: #f5f5f5; }
+.theme-light .slide-content code { background: #f0f0f0; }
+
+/* Dark mode */
+.theme-dark .slide-content { background: #1a1a2e; color: #e0e0e0; }
+.theme-dark .slide-content h1, .theme-dark .slide-content h2 { color: #f0f0f0; }
+.theme-dark .slide-content h3 { color: #ddd; }
+.theme-dark .slide-content p, .theme-dark .slide-content li { color: #bbb; }
+.theme-dark .slide-content pre { background: #0d0d1a; color: #d4d4d4; }
+.theme-dark .slide-content blockquote { background: #252540; color: #aaa; border-left-color: var(--accent); }
+.theme-dark .slide-content th { background: #252540; color: #ddd; border-color: #333; }
+.theme-dark .slide-content td { border-color: #333; }
+.theme-dark .slide-content code { background: #252540; color: #e88; }
+.theme-dark .slide-content a { color: var(--accent); }
+.theme-dark .slide-content strong { color: #f0f0f0; }
+
+/* Color schemes - override --accent */
+.scheme-green { --accent: #4FC08D; }
+.scheme-blue { --accent: #42b0ff; }
+.scheme-rose { --accent: #f472b6; }
+.scheme-neutral { --accent: #a0a0a0; }
+
+/* Accent color affects headings, links, blockquote border */
+.scheme-blue .slide-content h1 { color: #42b0ff; }
+.scheme-rose .slide-content h1 { color: #f472b6; }
+
+/* Dark mode adjustments per scheme */
+.theme-dark.scheme-blue .slide-content h1 { color: #60c0ff; }
+.theme-dark.scheme-rose .slide-content h1 { color: #f9a8d4; }

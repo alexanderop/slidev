@@ -1,9 +1,14 @@
 <script setup lang="ts">
 import { compressToEncodedURIComponent, decompressFromEncodedURIComponent } from 'lz-string'
 import { computed, onMounted, onUnmounted, ref, watch } from 'vue'
+import ThemeSwitcher from './components/ThemeSwitcher.vue'
+import { useTheme } from './composables/useTheme'
 import { defaultContent } from './default-content'
 import { parseMarkdown } from './parser'
 import { renderMarkdown } from './renderer'
+import './styles/themes.css'
+
+const { themeClass } = useTheme()
 
 // State
 const markdown = ref('')
@@ -155,7 +160,7 @@ onUnmounted(() => {
 
 <template>
   <!-- Presentation Mode -->
-  <div v-if="presenting" class="present-overlay" @click.self="stopPresenting">
+  <div v-if="presenting" class="present-overlay" :class="themeClass" @click.self="stopPresenting">
     <div class="present-slide">
       <div class="slide-content" :class="`layout-${renderedSlides[currentSlide]?.layout}`">
         <div v-html="renderedSlides[currentSlide]?.html" />
@@ -181,7 +186,7 @@ onUnmounted(() => {
   </div>
 
   <!-- Editor Layout -->
-  <div v-else class="playground">
+  <div v-else class="playground" :class="themeClass">
     <!-- Header -->
     <header class="header">
       <div class="header-left">
@@ -192,6 +197,7 @@ onUnmounted(() => {
       </div>
       <div class="header-actions">
         <span class="slide-badge">{{ renderedSlides.length }} slides</span>
+        <ThemeSwitcher />
         <button class="btn btn-secondary" title="Copy shareable URL" @click="shareUrl">
           Share
         </button>
